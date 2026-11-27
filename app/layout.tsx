@@ -1,25 +1,20 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Figtree } from "next/font/google";
 import "./globals.css";
+
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "State Spaces",
-  description: "Cloud 9 prototype for the State Spaces case",
+  description: "Book a space in Metro City",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-gray-50 text-gray-900">
-        <nav className="flex gap-6 border-b bg-white px-6 py-3">
-          <span className="font-semibold">State Spaces</span>
-          <Link href="/">Venues</Link>
-          <Link href="/reserve">Reserve</Link>
-          <Link href="/summary">Reservation summary</Link>
-          <Link href="/renovations">Renovations</Link>
-        </nav>
-        <main className="mx-auto max-w-5xl p-6">{children}</main>
-      </body>
+    <html lang="en" className={figtree.variable}>
+      <body className="font-sans text-[17px] leading-snug text-ink antialiased">{children}</body>
     </html>
   );
 }

@@ -1,5 +1,62 @@
 @import "tailwindcss";
+@import "@heroui/styles";
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
+:root {
+  --accent: #2f62ff;
+  --accent-foreground: #ffffff;
+  --foreground: #111114;
+  --radius: 1rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree);
+  --color-ink: #111114;
+  --color-muted: #62626a;
+  --color-soft: #f4f4f1;
+}
+
+@layer components {
+  .field-box {
+    @apply flex min-w-0 grow flex-col items-start gap-0 rounded-[30px] px-5 py-2 text-left text-sm font-semibold text-muted;
+  }
+
+  .field-value {
+    @apply flex h-9 min-h-0 w-full items-center rounded-none border-0 bg-transparent p-0 text-lg font-bold text-ink shadow-none;
+  }
+}
+
+.popover-panel {
+  @apply rounded-[32px] bg-white p-3 sm:p-5 text-ink shadow-[0_24px_80px_rgba(0,0,0,0.22)];
+}
+
+.popover-panel .calendar {
+  @apply w-56 max-w-none sm:w-80;
+}
+
+.popover-panel .calendar__heading {
+  @apply text-lg font-extrabold tracking-tight;
+}
+
+.popover-panel .calendar__cell {
+  @apply size-8 text-[15px] font-semibold sm:size-10;
+}
+
+.stepper-large .number-field__group {
+  @apply flex h-[1.16em] w-auto items-center rounded-[0.26em] border-0 bg-soft px-[0.14em] shadow-none;
+  font-size: inherit;
+}
+
+.stepper-large .number-field__input {
+  @apply w-[1.75em] border-0 bg-transparent p-0 text-center font-extrabold text-accent shadow-none;
+  font-size: inherit;
+  letter-spacing: -0.06em;
+}
+
+.stepper-large button {
+  @apply flex size-11 shrink-0 items-center justify-center rounded-full border-0 bg-white text-ink;
+}
+
+:focus-visible {
+  outline: 3px solid #7fa0ff;
+  outline-offset: 2px;
 }
